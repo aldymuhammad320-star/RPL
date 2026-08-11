@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h3>Data Transaksi</h3>
+
+        <a href="{% url 'transaksi_add' %}" class="btn btn-primary">
+            + Tambah Transaksi
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>No</th>
+                <th>Pelanggan</th>
+                <th>Produk</th>
+                <th>Jumlah</th>
+                <th>Total Bayar</th>
+                <th>Metode</th>
+                <th>Tanggal</th>
+                <th width="180">Aksi</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for t in data %}
+
+            <tr>
+
+                <td>{{ forloop.counter }}</td>
+
+                <td>{{ t.pelanggan.nama }}</td>
+
+                <td>{{ t.produk.nama_produk }}</td>
+
+                <td>{{ t.jumlah_barang }}</td>
+
+                <td>Rp {{ t.total_bayar }}</td>
+
+                <td>{{ t.metode_pembayaran }}</td>
+
+                <td>{{ t.tanggal_transaksi|date:"d-m-Y H:i" }}</td>
+
+                <td>
+
+                    <a href="{% url 'transaksi_edit' t.id %}"
+                       class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <a href="{% url 'transaksi_delete' t.id %}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Yakin ingin menghapus data?')">
+
+                        Hapus
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="8" class="text-center">
+
+                    Belum ada data transaksi.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

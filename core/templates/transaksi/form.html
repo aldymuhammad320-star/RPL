@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card">
+
+<div class="card-header bg-primary text-white">
+
+<h4>Tambah Data Transaksi</h4>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label>Pelanggan</label>
+
+{{ form.pelanggan }}
+
+</div>
+
+<div class="mb-3">
+
+<label>Produk</label>
+
+{{ form.produk }}
+
+</div>
+
+<div class="mb-3">
+
+<label>Jumlah Barang</label>
+
+{{ form.jumlah_barang }}
+
+</div>
+
+<div class="mb-3">
+
+<label>Total Bayar</label>
+
+{{ form.total_bayar }}
+
+</div>
+
+<div class="mb-3">
+
+<label>Metode Pembayaran</label>
+
+{{ form.metode_pembayaran }}
+
+</div>
+
+<button class="btn btn-success">
+
+Simpan
+
+</button>
+
+<a href="{% url 'transaksi_list' %}" class="btn btn-secondary">
+
+Kembali
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

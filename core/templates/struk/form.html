@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        <h4>Form Struk</h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label>Transaksi</label>
+
+                {{ form.transaksi }}
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Kasir</label>
+
+                {{ form.kasir }}
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Status Cetak</label>
+
+                {{ form.status_cetak }}
+
+            </div>
+
+            <button class="btn btn-success">
+
+                Simpan
+
+            </button>
+
+            <a href="{% url 'struk_list' %}"
+
+               class="btn btn-secondary">
+
+                Kembali
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h3>Data Pelanggan</h3>
+
+</div>
+
+<div class="col-md-6 text-end">
+
+<a href="{% url 'pelanggan_add' %}"
+class="btn btn-primary">
+
++ Tambah Pelanggan
+
+</a>
+
+</div>
+
+</div>
+
+<hr>
+
+<form method="GET">
+
+<form method="GET">
+
+<div class="input-group mb-3">
+
+<input
+type="text"
+name="q"
+class="form-control"
+placeholder="Cari pelanggan..."
+value="{{ keyword }}">
+
+<button class="btn btn-success">
+Cari
+</button>
+
+</div>
+
+</form>
+
+
+</button>
+
+</div>
+
+</form>
+
+<table class="table table-bordered table-striped table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>No</th>
+<th>Nama</th>
+<th>Email</th>
+<th>Telepon</th>
+<th>Poin</th>
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for i in data %}
+
+<tr>
+
+<td>{{ forloop.counter }}</td>
+
+<td>{{ i.nama }}</td>
+
+<td>{{ i.email }}</td>
+
+<td>{{ i.telepon }}</td>
+
+<td>{{ i.poin }}</td>
+
+<td>
+
+<a href="{% url 'pelanggan_edit' i.id %}"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a
+href="{% url 'pelanggan_delete' i.id %}"
+onclick="return confirm('Yakin ingin menghapus data?')"
+class="btn btn-danger btn-sm">
+
+Hapus
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6" class="text-center">
+
+Belum ada data pelanggan.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<nav>
+
+<ul class="pagination">
+
+{% if data.has_previous %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ data.previous_page_number }}">
+
+Previous
+
+</a>
+
+</li>
+
+{% endif %}
+
+<li class="page-item active">
+
+<a class="page-link">
+
+{{ data.number }}
+
+</a>
+
+</li>
+
+{% if data.has_next %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ data.next_page_number }}">
+
+Next
+
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+{% endblock %}

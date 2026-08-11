@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4>
+            {% if form.instance.pk %}
+                Edit Pelanggan
+            {% else %}
+                Tambah Pelanggan
+            {% endif %}
+        </h4>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Nama</label>
+                {{ form.nama }}
+                <div class="text-danger">
+                    {{ form.nama.errors }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                {{ form.email }}
+                <div class="text-danger">
+                    {{ form.email.errors }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Telepon</label>
+                {{ form.telepon }}
+                <div class="text-danger">
+                    {{ form.telepon.errors }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Poin</label>
+                {{ form.poin }}
+                <div class="text-danger">
+                    {{ form.poin.errors }}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Simpan
+            </button>
+
+            <a href="{% url 'pelanggan_list' %}" class="btn btn-secondary">
+                Kembali
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
